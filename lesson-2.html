@@ -1176,9 +1176,9 @@ const WIN={
   <div class="pwrap">${pc('צור קומיקס בן 4 חלקים על ילד שפוגש נחליאלי ביום חורף. עם טקסט בעברית.','פרומפט לדוגמה')}${gal([['comic-1','']],'nocap')}</div>`}),
  deck:()=>({t:'מצגת ודף נחיתה',h:`
   ${steps('מעלים את תעודת הזהות ואת התמונות','מבקשים מצגת','עורכים')}
-  <div class="pwrap">${pc('בנה מצגת של 6 שקפים שמציגה את היוזמה: הבעיה, הפתרון, קהל היעד, המותג, איך זה עובד, מה הצעד הבא.','מצגת')}${gal([['deck-1','ב-Gemini'],['deck-2','ב-NotebookLM']])}</div>
+  <div class="pwrap">${pc('בנה מצגת של 6 שקפים שמציגה את היוזמה: הבעיה, הפתרון, קהל היעד, המותג, איך זה עובד, מה הצעד הבא.','מצגת')}</div>
   <div class="bonus"><span class="bl">אם יש זמן</span><b>דף נחיתה</b></div>
-  <div class="pwrap">${pc('בנה דף נחיתה ליוזמה, בצבעי המותג, עם הלוגו, הסלוגן וכפתור הרשמה.','דף נחיתה')}${gal([['land-1','דף הנחיתה של היוזמה']])}</div>
+  <div class="pwrap">${pc('בנה דף נחיתה ליוזמה, בצבעי המותג, עם הלוגו, הסלוגן וכפתור הרשמה.','דף נחיתה')}</div>
   <div class="gorow">${go(GEMINI,'לפתיחת Gemini')}${go('https://notebooklm.google.com/','לפתיחת NotebookLM')}</div>`}),
  rooms:()=>({t:'מציגים בחדרים',h:`<div id="roomsRoot">
   <div class="rmain"><div class="doors">${ROOMS.map((r,n)=>`<button type="button" class="door" style="--c:${r.c}" data-room="${n}"><span class="dnum">חדר ${n+1}</span><span class="dsign"><b>${r.s}</b></span><i class="dknob"></i></button>`).join('')}</div>
