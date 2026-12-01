@@ -895,6 +895,8 @@ a.rdlbtn:hover{transform:translateY(-2px)}
 .racover .rast{font-size:110px;color:var(--c);text-align:center}
 .racover .rdsub{font-size:54px}
 .racover .rdnames{font-size:44px}
+.box:has(.bonus) .pbox:only-child p{font-size:28px;line-height:1.45}
+.box:has(.bonus) .pbox:only-child{padding:16px 26px;gap:10px}
 .box{height:800px}
 .box .content{flex:1}
 .content:has(>.pwrap:only-child){display:flex;flex-direction:column;justify-content:center}
@@ -1195,7 +1197,7 @@ const WIN={
  products:()=>({t:'תוצרי השיעור',h:padHTML(),after:padInit}),
  rec:()=>{const id=ytId(LINKS.rec);return id?{t:'הקלטת השיעור',u:'https://youtu.be/'+id,f:true,h:frame('https://www.youtube-nocookie.com/embed/'+id+'?rel=0')}:{t:'הקלטת השיעור',u:LINKS.rec,f:!!LINKS.rec,h:LINKS.rec?frame(LINKS.rec):'<div class="empty">ההקלטה תעלה כאן אחרי המפגש</div>'}},
  ytwatch:(el)=>({t:el.dataset.title||'סרטון',u:'https://youtu.be/'+el.dataset.vid,f:true,h:frame('https://www.youtube-nocookie.com/embed/'+el.dataset.vid+'?autoplay=1&rel=0')}),
- learned:()=>({t:'מה למדנו',h:`<ul class="learned"><li>אפיון יוזמה בעזרת שאלות</li><li>שם וסלוגן</li><li>פלטת צבעים</li><li>לוגו: 4 הצעות</li><li>עריכת תמונה</li><li>מוקאפים: שילוב תמונות</li><li>דמות עקבית</li><li>קומיקס</li><li>מצגת</li><li>דף נחיתה</li></ul>`}),
+ learned:()=>({t:'מה למדנו',h:`<ul class="learned"><li>אפיון יוזמה בעזרת שאלות</li><li>שם וסלוגן</li><li>פלטת צבעים</li><li>לוגו: 4 הצעות</li><li>עריכת תמונה</li><li>מוקאפים: שילוב תמונות</li><li>דמות עקבית</li><li>קומיקס</li></ul>`}),
  feedback:()=>{const u=LINKS.feedback?LINKS.feedback.replace('{מפגש}',SESSION):'';const e=u&&u.includes('docs.google.com/forms')?u+(u.includes('?')?'&':'?')+'embedded=true':u;return {t:'משוב על המפגש',u,f:!!u,h:u?frame(e):'<div class="empty">טופס המשוב יופיע כאן</div>'}}
 };
 
