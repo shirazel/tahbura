@@ -897,6 +897,8 @@ a.rdlbtn:hover{transform:translateY(-2px)}
 .racover .rdnames{font-size:44px}
 .box:has(.bonus) .pbox:only-child p{font-size:28px;line-height:1.45}
 .box:has(.bonus) .pbox:only-child{padding:16px 26px;gap:10px}
+.box:has(.bonus) .pwrap{margin-bottom:16px}
+.box:has(.bonus) .content{overflow:hidden}
 .box{height:800px}
 .box .content{flex:1}
 .content:has(>.pwrap:only-child){display:flex;flex-direction:column;justify-content:center}
@@ -1179,7 +1181,7 @@ const WIN={
  deck:()=>({t:'מצגת ודף נחיתה',h:`
   ${steps('מעלים את תעודת הזהות ואת התמונות','מבקשים מצגת','עורכים')}
   <div class="pwrap">${pc('בנה מצגת של 6 שקפים שמציגה את היוזמה: הבעיה, הפתרון, קהל היעד, המותג, איך זה עובד, מה הצעד הבא.','מצגת')}</div>
-  <div class="bonus"><span class="bl">אם יש זמן</span><b>דף נחיתה</b></div>
+  <i class="bonus" hidden></i>
   <div class="pwrap">${pc('בנה דף נחיתה ליוזמה, בצבעי המותג, עם הלוגו, הסלוגן וכפתור הרשמה.','דף נחיתה')}</div>
   <div class="gorow">${go(GEMINI,'לפתיחת Gemini')}${go('https://notebooklm.google.com/','לפתיחת NotebookLM')}</div>`}),
  rooms:()=>({t:'מציגים בחדרים',h:`<div id="roomsRoot">
