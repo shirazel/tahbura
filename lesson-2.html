@@ -1583,5 +1583,10 @@ addEventListener('resize',fit);fit();
 
 <script>/* העמוד לא זז: מחזיר כל גלילה למקום */
 (function(){const vp=document.getElementById('vp');const r=()=>{if(vp&&(vp.scrollTop||vp.scrollLeft)){vp.scrollTop=0;vp.scrollLeft=0}if(scrollX||scrollY)scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0};addEventListener('scroll',e=>{if(e.target===document||e.target===vp||e.target===document.body||e.target===document.documentElement)r()},true);addEventListener('resize',r);r()})();</script>
+<script>/* הקרנת הפדלט: לחיצה על תמונה מגדילה אותה */
+(function(){const st=document.createElement('style');st.textContent=`.padshow img.pshimg{cursor:zoom-in}.pshzoom{position:absolute;inset:0;z-index:20;background:rgba(6,14,22,.95);display:flex;align-items:center;justify-content:center;cursor:zoom-out}.pshzoom img{max-width:96%;max-height:94%;object-fit:contain;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.5)}.pshzoom button{position:absolute;top:18px;left:22px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font:400 34px/1 'Heebo',sans-serif;cursor:pointer}`;document.head.appendChild(st);
+document.addEventListener('click',e=>{const z=e.target.closest('.pshzoom');if(z){e.stopPropagation();z.remove();return}const im=e.target.closest('.padshow img.pshimg');if(!im)return;e.stopPropagation();const d=document.createElement('div');d.className='pshzoom';d.innerHTML='<img alt=""><button type="button" title="סגירה">×</button>';d.querySelector('img').src=im.src;im.closest('.padshow').appendChild(d)},true);
+document.addEventListener('keydown',e=>{const z=document.querySelector('.pshzoom');if(!z)return;e.stopImmediatePropagation();e.preventDefault();if(e.key==='Escape')z.remove()},true);
+})();</script>
 </body>
 </html>
